@@ -128,3 +128,19 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 grant execute on function public.discover_nearby(integer, integer) to authenticated;
+
+
+create or replace function public.my_matches()
+returns table(match_id uuid, other_user uuid, display_name text, age integer, bio text, city text, country text)
+language sql stable security definer set search_path = public as $$
+  select m.id,
+    case when m.user_one = auth.uid() then m.user_two else m.user_one end,
+    p.display_name,
+    extract(year from age(current_date, p.birth_date))::integer,
+    p.bio, p.city, p.country
+  from public.matches m
+  join public.profiles p on p.user_id = case when m.user_one = auth.uid() then m.user_two else m.user_one end
+  where auth.uid() in (m.user_one, m.user_two)
+  order by m.created_at desc;
+$$;
+grant execute on function public.my_matches() to authenticated;
