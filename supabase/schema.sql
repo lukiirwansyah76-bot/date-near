@@ -59,7 +59,7 @@ alter table public.matches enable row level security;
 alter table public.messages enable row level security;
 
 drop policy if exists "profiles visible to signed-in members" on public.profiles;
-create policy "profiles visible to signed-in members" on public.profiles for select to authenticated using (true);
+create policy "members read own profile" on public.profiles for select to authenticated using (auth.uid() = user_id);
 drop policy if exists "members manage own profile" on public.profiles;
 create policy "members manage own profile" on public.profiles for insert to authenticated with check (auth.uid() = user_id);
 drop policy if exists "members update own profile" on public.profiles;
@@ -102,12 +102,12 @@ for each row execute function public.make_match_after_like();
 
 -- Returns profile cards and rounded distance only; never returns private coordinates.
 create or replace function public.discover_nearby(max_distance_km integer default 50, result_limit integer default 30)
-returns table(user_id uuid, display_name text, birth_date date, bio text, city text, country text, distance_km integer)
+returns table(user_id uuid, display_name text, age integer, bio text, city text, country text, distance_km integer)
 language sql stable security definer set search_path = public as $$
   with me as (
     select latitude, longitude from public.private_locations where user_id = auth.uid()
   )
-  select p.user_id, p.display_name, p.birth_date, p.bio, p.city, p.country,
+  select p.user_id, p.display_name, extract(year from age(current_date, p.birth_date))::integer, p.bio, p.city, p.country,
     round((6371 * 2 * asin(sqrt(
       power(sin(radians((loc.latitude - me.latitude) / 2)), 2) +
       cos(radians(me.latitude)) * cos(radians(loc.latitude)) *
