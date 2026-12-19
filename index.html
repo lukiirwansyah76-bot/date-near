@@ -1,195 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DATE NEAR ♥ - Temukan yang Dekat</title>
-  <meta name="description" content="DATE NEAR membantu orang dewasa menemukan teman dan koneksi baru.">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 24px;
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg,#160d24,#342044);
-      color: white; font-family: Arial, sans-serif;
-    }
-    .container {
-      width: 100%; max-width: 430px;
-      padding: 28px; border-radius: 18px;
-      background: #21172d; box-shadow: 0 10px 35px #0006;
-    }
-    h1 { text-align: center; color: #ff6b9d; margin-bottom: 5px; }
-    .tagline { text-align: center; color: #c8b8d4; margin-bottom: 25px; }
-    input {
-      width: 100%; padding: 13px; margin: 7px 0;
-      border: 1px solid #594565; border-radius: 9px;
-      background: #30233d; color: white; font-size: 15px;
-    }
-    button {
-      width: 100%; padding: 13px; margin-top: 12px;
-      border: 0; border-radius: 9px;
-      background: #ff5d91; color: white;
-      font-size: 16px; font-weight: bold; cursor: pointer;
-    }
-    .secondary { background: #493653; }
-    .hidden { display: none; }
-    #message { color: #ffd2df; font-size: 14px; line-height: 1.5; }
-    .note { color: #bcaec7; font-size: 12px; text-align: center; margin-top: 18px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d24">
+<title>DATE NEAR — Temukan yang Dekat</title>
+<meta name="description" content="Temukan teman baru dan koneksi bermakna di sekitar Anda. Khusus dewasa 18+.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#120c1b;--panel:#21172d;--panel2:#30233d;--pink:#ff5d91;--muted:#bcaec7;--line:#594565}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342044,var(--bg) 65%);color:#fff;font:15px Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:13px 16px;background:var(--pink);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#493653}.ghost{background:transparent;border:1px solid var(--line)}input,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:#fff}textarea{min-height:90px;resize:vertical}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.5}.hidden{display:none!important}
+header{max-width:980px;margin:auto;padding:20px;display:flex;align-items:center;justify-content:space-between}header strong{font-size:24px;color:var(--pink)}main{max-width:980px;margin:0 auto;padding:0 16px 40px}.panel{background:#21172df2;border:1px solid #ffffff14;border-radius:18px;padding:20px;box-shadow:0 12px 36px #0005}.auth{max-width:440px;margin:35px auto}.auth h1{text-align:center;color:var(--pink);margin:5px}.auth .tag{text-align:center;color:var(--muted);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 16px}.tabs button{white-space:nowrap;padding:10px 14px}.tabs button.active{background:#fff;color:#271a31}.card{background:var(--panel2);border:1px solid #ffffff14;border-radius:15px;padding:16px}.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff5d91,#7651a3);display:grid;place-items:center;font-size:24px;font-weight:bold}.person{display:flex;align-items:center;gap:12px}.person h3{margin:0 0 5px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.status{min-height:22px;color:#ffd2df;font-size:13px;margin:8px 0}.topnote{font-size:12px;color:var(--muted);line-height:1.6}.chatbox{height:300px;overflow:auto;background:#160f20;border-radius:12px;padding:12px;margin:12px 0}.bubble{max-width:85%;padding:10px 12px;border-radius:13px;background:#493653;margin:8px 0;overflow-wrap:anywhere}.bubble.mine{background:#8c3c61;margin-left:auto}.bubble small{display:block;color:#e5cbd8;font-size:10px;margin-top:5px}.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+@media(max-width:560px){header{padding:16px}main{padding:0 12px 28px}.panel{padding:16px}.tabs button{font-size:13px}}
+</style>
 </head>
 <body>
-  <main class="container">
-    <h1>DATE NEAR ♥</h1>
-    <p class="tagline">Temukan yang Dekat</p>
+<header><strong>DATE NEAR ♥</strong><span class="hint">Temukan yang Dekat</span></header>
+<main>
+<section id="auth" class="panel auth">
+<h1>DATE NEAR ♥</h1><p class="tag">Temukan teman. Bangun koneksi.</p>
+<div id="registerFields"><input id="name" placeholder="Nama tampilan"><label class="hint">Tanggal lahir (wajib 18+)</label><input id="birthdate" type="date"></div>
+<input id="email" type="email" autocomplete="email" placeholder="Alamat email"><input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi (minimal 8 karakter)">
+<button id="register" style="width:100%">Buat akun</button><button id="login" class="secondary" style="width:100%">Masuk</button><p id="authMsg" class="status"></p>
+<p class="hint">Dengan mendaftar, Anda menyatakan berusia minimal 18 tahun. Jangan bagikan informasi pribadi atau uang kepada orang yang baru dikenal.</p>
+</section>
 
-    <section id="authSection">
-      <div id="registerFields">
-        <input id="name" type="text" placeholder="Nama lengkap">
-        <input id="birthdate" type="date" aria-label="Tanggal lahir">
-      </div>
-
-      <input id="email" type="email" placeholder="Alamat email">
-      <input id="password" type="password" placeholder="Kata sandi (minimal 8 karakter)">
-
-      <button id="registerBtn">Daftar</button>
-      <button id="loginBtn" class="secondary">Masuk</button>
-      <p id="message"></p>
-    </section>
-
-    <section id="userSection" class="hidden">
-      <h2>Selamat datang!</h2>
-      <p id="userInfo"></p>
-      <p>Akun DATE NEAR berhasil terhubung.</p>
-      <button id="logoutBtn">Keluar</button>
-    </section>
-
-    <p class="note">
-      DATE NEAR hanya untuk pengguna berusia 18 tahun ke atas.
-      Jaga keamanan dan privasi akun Anda.
-    </p>
-  </main>
-
-  <script>
-    const SUPABASE_URL = "https://ubyhzccenokfxirhddtn.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_IjtQLE7sFdW31-STgIc0Xw_ws9YjAbM";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    const message = document.getElementById("message");
-
-    function showMessage(text) {
-      message.textContent = text;
-    }
-
-    function calculateAge(dateString) {
-      const birth = new Date(dateString + "T00:00:00");
-      const today = new Date();
-      let age = today.getFullYear() - birth.getFullYear();
-      const month = today.getMonth() - birth.getMonth();
-
-      if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) {
-        age--;
-      }
-      return age;
-    }
-
-    async function register() {
-      const name = document.getElementById("name").value.trim();
-      const birthdate = document.getElementById("birthdate").value;
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-
-      if (!name || !birthdate || !email || !password) {
-        return showMessage("Lengkapi semua data terlebih dahulu.");
-      }
-
-      if (calculateAge(birthdate) < 18) {
-        return showMessage("Pendaftaran hanya untuk pengguna berusia 18 tahun ke atas.");
-      }
-
-      if (password.length < 8) {
-        return showMessage("Kata sandi minimal 8 karakter.");
-      }
-
-      showMessage("Sedang membuat akun...");
-
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            display_name: name,
-            birth_date: birthdate
-          }
-        }
-      });
-
-      if (error) return showMessage(error.message);
-
-      if (data.session) {
-        showMessage("Pendaftaran berhasil!");
-      } else {
-        showMessage("Akun dibuat. Silakan periksa email untuk konfirmasi pendaftaran.");
-      }
-    }
-
-    async function login() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-
-      if (!email || !password) {
-        return showMessage("Masukkan email dan kata sandi.");
-      }
-
-      showMessage("Sedang masuk...");
-
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) showMessage(error.message);
-    }
-
-    async function logout() {
-      const { error } = await supabaseClient.auth.signOut();
-      if (error) showMessage(error.message);
-    }
-
-    function updatePage(session) {
-      const loggedIn = !!session;
-
-      document.getElementById("authSection").classList.toggle("hidden", loggedIn);
-      document.getElementById("userSection").classList.toggle("hidden", !loggedIn);
-
-      if (loggedIn) {
-        const user = session.user;
-        const displayName = user.user_metadata?.display_name || user.email;
-        document.getElementById("userInfo").textContent =
-          "Halo, " + displayName;
-      }
-    }
-
-    document.getElementById("registerBtn").addEventListener("click", register);
-    document.getElementById("loginBtn").addEventListener("click", login);
-    document.getElementById("logoutBtn").addEventListener("click", logout);
-
-    async function initialize() {
-      const { data } = await supabaseClient.auth.getSession();
-      updatePage(data.session);
-
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        updatePage(session);
-      });
-    }
-
-    initialize();
-  </script>
-</body>
-</html>
+<section id="app" class="hidden">
+<div class="panel">
+<div class="row"><div><h2 style="margin:0">Halo, <span id="welcome">teman</span> 👋</h2><p class="hint">Bangun koneksi yang aman dan bermakna.</p></div><button id="logout" class="secondary">Keluar</button></div>
+<div class="tabs"><button class="active" data-tab="discover">Temukan</button><button data-tab="profile">Profil saya</button><button data-tab="matches">Match & Pesan</button></div>
+<div id="discover" class="tab">
+<h2>Orang di sekitar</h2><p class="hint">Lokasi hanya digunakan untuk menghitung jarak. Koordinat tepat tidak ditampilkan kepada pengguna lain.</p>
+<button id="locate">Aktifkan lokasi saya</button><button id="refresh" class="secondary">Cari orang sekitar</button><p id="discoverMsg" class="status"></p><div id="people" class="grid"></div>
+</div>
+<div id="profile" class="tab hidden">
+<h2>Profil saya</h2><input id="profileName" maxlength="60" placeholder="Nama tampilan"><textarea id="bio" maxlength="500" placeholder="Ceritakan sedikit tentang diri Anda (maks. 500 karakter)"></textarea>
+<div class="row"><input id="city" maxlength="80" placeholder="Kota"><input id="country" maxlength="80" placeholder="Negara"></div>
+<button id="saveProfile">Simpan profil</button><p id="profileMsg" class="status"></p>
+<p class="hint">Jangan cantumkan nomor telepon, alamat rumah, atau data sensitif di bio.</p>
+</div>
+<div id="matches" class="tab hidden">
+<h2>Match & Pesan</h2><p class="hint">Pesan pribadi hanya tersedia setelah kalian saling menyukai.</p><div id="matchList" class="grid"></div>
+<div id="chatPanel" class="hidden"><h3 id="chatTitle">Percakapan</h3><div id="chatbox" class="chatbox"></div><div class="row"><input id="chatInput" maxlength="2000" placeholder="Tulis pesan..."><button id="send">Kirim</button></div><p id="chatMsg" class="status"></p></div>
+</div>
+</div>
+<p class="topnote">DATE NEAR untuk usia 18+. Jaga privasi, bertemu di tempat umum, dan laporkan perilaku mencurigakan. Jangan pernah mengirim uang atau kode verifikasi kepada orang lain.</p>
+</section>
+</main>
+<script>
+const SUPABASE_URL="https://ubyhzccenokfxirhddtn.supabase.co";
+const SUPABASE_KEY="sb_publishable_IjtQLE7sFdW31-STgIc0Xw_ws9YjAbM";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let currentUser=null,currentMatch=null;
+function msg(id,text){$(id).textContent=text||""}
+function age(date){const d=new Date(date+"T00:00:00"),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function showSession(session){currentUser=session?.user||null;$("auth").classList.toggle("hidden",!!currentUser);$("app").classList.toggle("hidden",!currentUser);if(!currentUser)return;await loadProfile()}
+async function loadProfile(){const {data,error}=await db.from("profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error){msg("profileMsg","Database belum siap. Jalankan supabase/schema.sql terlebih dahulu.");return}const meta=currentUser.user_metadata||{};$("profileName").value=data?.display_name||meta.display_name||"";$("bio").value=data?.bio||"";$("city").value=data?.city||"";$("country").value=data?.country||"";$("welcome").textContent=data?.display_name||meta.display_name||currentUser.email}
+$("register").onclick=async()=>{const name=$("name").value.trim(),birth=$("birthdate").value,email=$("email").value.trim(),password=$("password").value;if(!name||!birth||!email||!password)return msg("authMsg","Lengkapi semua data.");if(age(birth)<18)return msg("authMsg","DATE NEAR hanya untuk usia 18 tahun ke atas.");if(password.length<8)return msg("authMsg","Kata sandi minimal 8 karakter.");msg("authMsg","Membuat akun...");const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,birth_date:birth}}});if(error)return msg("authMsg",error.message);if(data.session)await showSession(data.session);else msg("authMsg","Akun dibuat. Periksa email untuk konfirmasi, lalu masuk.")};
+$("login").onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg",error.message);else await showSession(data.session)};
+$("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;showSession(null)};
+db.auth.onAuthStateChange((_e,s)=>{if(s?.user)showSession(s)});
+$("saveProfile").onclick=async()=>{const display_name=$("profileName").value.trim(),bio=$("bio").value.trim(),city=$("city").value.trim(),country=$("country").value.trim();if(display_name.length<2)return msg("profileMsg","Nama minimal 2 karakter.");const birth=currentUser.user_metadata?.birth_date;if(!birth||age(birth)<18)return msg("profileMsg","Data usia 18+ tidak ditemukan. Hubungi dukungan.");const {error}=await db.from("profiles").upsert({user_id:currentUser.id,display_name,birth_date:birth,bio,city,country,updated_at:new Date().toISOString()});msg("profileMsg",error?error.message:"Profil tersimpan.");$("welcome").textContent=display_name};
+$("locate").onclick=()=>{if(!navigator.geolocation)return msg("discoverMsg","Browser tidak mendukung lokasi.");msg("discoverMsg","Meminta izin lokasi...");navigator.geolocation.getCurrentPosition(async pos=>{const {error}=await db.from("private_locations").upsert({user_id:currentUser.id,latitude:pos.coords.latitude,longitude:pos.coords.longitude,updated_at:new Date().toISOString()});msg("discoverMsg",error?error.message:"Lokasi tersimpan secara privat. Tekan Cari orang sekitar.");},e=>msg("discoverMsg","Izin lokasi tidak diberikan atau lokasi tidak tersedia: "+e.message),{enableHighAccuracy:false,timeout:12000,maximumAge:300000})};
+$("refresh").onclick=async()=>{msg("discoverMsg","Mencari...");$("people").innerHTML="";const {data,error}=await db.rpc("discover_nearby",{max_distance_km:50,result_limit:30});if(error){msg("discoverMsg","Belum siap: jalankan supabase/schema.sql dan aktifkan lokasi.");return}if(!data?.length){msg("discoverMsg","Belum ada profil di sekitar. Coba lagi nanti.");return}msg("discoverMsg",data.length+" profil ditemukan.");for(const p of data){const el=document.createElement("article");el.className="card";el.innerHTML='<div class="person"><div class="avatar">'+safe((p.display_name||"?").slice(0,1).toUpperCase())+'</div><div><h3>'+safe(p.display_name)+', '+safe(p.age)+'</h3><span class="hint">'+safe(p.city||p.country||"Lokasi sekitar")+' · ±'+safe(p.distance_km)+' km</span></div></div><p>'+safe(p.bio||"Belum menambahkan bio.")+'</p><button style="width:100%">♡ Suka</button>';el.querySelector("button").onclick=async()=>{const {error}=await db.from("likes").insert({from_user:currentUser.id,to_user:p.user_id});if(error&&error.code!=="23505")return alert(error.message);el.querySelector("button").textContent="Terkirim ✓";el.querySelector("button").disabled=true};$("people").appendChild(el)}};
+async function loadMatches(){const {data,error}=await db.rpc("my_matches");if(error){$("matchList").innerHTML='<p class="hint">Jalankan schema.sql untuk mengaktifkan Match.</p>';return}$("matchList").innerHTML="";if(!data?.length){$("matchList").innerHTML='<div class="empty">Belum ada Match. Saling menyukai akan membuka pesan pribadi.</div>';return}for(const m of data){const b=document.createElement("button");b.className="card";b.style.textAlign="left";b.innerHTML="💜 "+safe(m.display_name)+" · "+safe(m.age)+" tahun";b.onclick=()=>openChat(m);$("matchList").appendChild(b)}}
+async function openChat(m){currentMatch=m;$("chatPanel").classList.remove("hidden");$("chatTitle").textContent="Chat dengan "+m.display_name;await loadMessages()}
+async function loadMessages(){if(!currentMatch)return;const {data,error}=await db.from("messages").select("*").eq("match_id",currentMatch.match_id).order("created_at");if(error)return msg("chatMsg",error.message);$("chatbox").innerHTML="";for(const x of data||[]){const d=document.createElement("div");d.className="bubble"+(x.sender_id===currentUser.id?" mine":"");d.innerHTML=safe(x.body)+'<small>'+new Date(x.created_at).toLocaleString()+'</small>';$("chatbox").appendChild(d)}$("chatbox").scrollTop=$("chatbox").scrollHeight}
+$("send").onclick=async()=>{const body=$("chatInput").value.trim();if(!body||!currentMatch)return;const {error}=await db.from("messages").insert({match_id:currentMatch.match_id,sender_id:currentUser.id,body});if(error)return msg("chatMsg",error.message);$("chatInput").value="";msg("chatMsg","Terkirim.");await loadMessages()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");if(b.dataset.tab==="matches")loadMatches()});
+(async()=>{const {data}=await db.auth.getSession();await showSession(data.session)})();
+</script>
+</body></html>
